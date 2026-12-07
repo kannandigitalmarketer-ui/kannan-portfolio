@@ -1,21 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #07080c;
-  --color-bg-secondary: #0d1017;
-  --color-bg-tertiary: #131822;
+  --color-bg-primary: #08090b;
+  --color-bg-secondary: #14161a;
+  --color-bg-elevated: #191c22;
   --color-bg-card: rgba(255, 255, 255, 0.03);
-  --color-bg-glass: rgba(255, 255, 255, 0.045);
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: rgba(248, 250, 252, 0.72);
-  --color-text-muted: rgba(248, 250, 252, 0.48);
-  --color-accent: #d4af7a;
-  --color-accent-light: #ecd1a8;
-  --color-accent-dark: #a68250;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a5a5a5;
+  --color-text-muted: rgba(165, 165, 165, 0.72);
+  --color-accent: #e8c99a;
+  --color-accent-warm: #c9a46b;
   --color-emerald: #34d399;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(212, 175, 122, 0.35);
-  --color-glow: rgba(212, 175, 122, 0.14);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-hover: rgba(232, 201, 154, 0.42);
   --font-display: "Outfit", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -53,7 +50,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 122, 0.4);
+  background: rgba(201, 164, 107, 0.45);
   border-radius: 999px;
 }
 
@@ -62,21 +59,21 @@ body {
 }
 
 /* =============================== */
-/* TYPOGRAPHY & LAYOUT UTILITIES    */
+/* LAYOUT & TYPOGRAPHY              */
 /* =============================== */
 
 .container-shell {
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(20px, 4vw, 48px);
-  padding-right: clamp(20px, 4vw, 48px);
+  padding-left: clamp(16px, 4vw, 48px);
+  padding-right: clamp(16px, 4vw, 48px);
   width: 100%;
 }
 
 .section-space {
-  padding-top: clamp(64px, 9vh, 112px);
-  padding-bottom: clamp(64px, 9vh, 112px);
+  padding-top: clamp(64px, 8.5vh, 108px);
+  padding-bottom: clamp(64px, 8.5vh, 108px);
 }
 
 .eyebrow {
@@ -90,45 +87,45 @@ body {
 
 .display-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+  font-size: clamp(2.1rem, 4.7vw, 3.9rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.14;
   letter-spacing: -0.02em;
 }
 
 .gradient-gold {
-  background: linear-gradient(135deg, #f5e2c4 0%, #d4af7a 52%, #a68250 100%);
+  background: linear-gradient(135deg, #f6e4c5 0%, #e8c99a 48%, #c9a46b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* =============================== */
-/* SURFACES & BUTTONS               */
+/* SURFACES & CONTROLS              */
 /* =============================== */
 
 .surface-card {
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(255, 255, 255, 0.015) 100%
+    155deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(20, 22, 26, 0.92) 100%
   );
   border: 1px solid var(--color-border);
   border-radius: 20px;
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .surface-card:hover {
   border-color: var(--color-border-hover);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 32px rgba(212, 175, 122, 0.07);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
 .btn-gold {
@@ -136,22 +133,22 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 26px;
-  background: linear-gradient(135deg, #ecd1a8 0%, #d4af7a 100%);
-  color: #07080c;
+  padding: 13px 24px;
+  background: linear-gradient(135deg, #e8c99a 0%, #c9a46b 100%);
+  color: #08090b;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.875rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(212, 175, 122, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(201, 164, 107, 0.28);
   filter: brightness(1.04);
 }
 
@@ -160,7 +157,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
+  padding: 13px 22px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--color-text-primary);
   font-family: var(--font-display);
@@ -169,14 +166,14 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .btn-ghost:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent-light);
-  background: rgba(212, 175, 122, 0.08);
-  transform: translateY(-2px);
+  color: var(--color-accent);
+  background: rgba(232, 201, 154, 0.08);
+  transform: translateY(-1px);
 }
 
 .section-hairline {
@@ -185,31 +182,7 @@ body {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
 }
 
-/* =============================== */
-/* MARQUEE                          */
-/* =============================== */
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 34s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
