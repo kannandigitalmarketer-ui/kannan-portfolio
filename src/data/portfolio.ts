@@ -1,615 +1,909 @@
-export interface CaseStudy {
-  slug: string;
-  num: string;
-  title: string;
-  client: string;
-  industry: string;
-  category: "Paid Acquisition" | "Brand & Reach" | "SEO & Local" | "Creative & Reels";
-  visualType: "admissions-funnel" | "ads-dashboard" | "finance-metrics" | "textile-growth" | "seo-chart" | "creative-reels";
-  accent: string;
-  channels: string[];
-  metrics: { value: string; label: string }[];
-  summary: string;
-  challenge: string;
-  strategy: string[];
-  execution: string[];
-  deliverables: string[];
-  outcomeNote: string;
+export interface ClientLogo {
+  name: string;
+  sector: string;
+  engagementNote: string;
+  logoPath: string;
+  alt: string;
 }
 
-export interface ServicePillar {
+export interface PendingClient {
+  name: string;
+  sector: string;
+  engagementNote: string;
+}
+
+export interface ServiceItem {
   slug: string;
   num: string;
+  iconKey:
+    | "meta"
+    | "google"
+    | "seo"
+    | "social"
+    | "design"
+    | "video"
+    | "content"
+    | "leads";
   title: string;
   shortTitle: string;
   tagline: string;
   description: string;
-  highlights: string[];
+  deliverables: string[];
   whatsIncluded: string[];
   process: { step: string; title: string; detail: string }[];
   goodFitFor: string[];
   tools: string[];
 }
 
+export interface CaseStudyItem {
+  slug: string;
+  num: string;
+  title: string;
+  client: string;
+  industry: string;
+  category:
+    | "Paid Acquisition"
+    | "Brand & Reach"
+    | "SEO & Local"
+    | "Creative & Social";
+  clientLogos: { src: string; alt: string }[];
+  galleryImages: { src: string; alt: string; caption: string }[];
+  platforms: string[];
+  verifiedMetrics: { value: string; label: string }[];
+  summary: string;
+  clientBackground: string;
+  objective: string;
+  challenges: string;
+  strategy: string[];
+  execution: string[];
+  deliverables: string[];
+  resultNote: string;
+}
+
 export interface ExperienceItem {
+  id: string;
   period: string;
+  statusBadge?: string;
   role: string;
   company: string;
   location: string;
   summary: string;
-  highlights: string[];
+  responsibilities: string[];
   tags: string[];
-  isCurrent?: boolean;
+  isEditableStatus?: boolean;
 }
 
 export const siteConfig = {
   brandName: "Kannan Digital",
+  brandMark: "KD",
+  brandDescriptor: "Performance & Growth",
   personName: "Kannan S",
-  role: "Digital Marketing Manager & Performance Specialist",
-  tagline: "Strategy. Creativity. Measurable Growth.",
-  location: "Kothanur, Bangalore, Karnataka, India",
+  positioning:
+    "Digital Marketing Manager | Performance Marketing Specialist | Creative Strategist",
+  location: "Bangalore, Karnataka, India",
   email: "kannan.digitalmarketer@gmail.com",
   phone: "+91 93604 35632",
   phoneHref: "tel:+919360435632",
   whatsappHref:
-    "https://wa.me/919360435632?text=Hi%20Kannan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20growth%20marketing.",
-  linkedinHref: "https://www.linkedin.com/search/results/all/?keywords=Kannan%20S%20Digital%20Marketer",
+    "https://wa.me/919360435632?text=Hi%20Kannan%2C%20I%20visited%20your%20Kannan%20Digital%20portfolio%20and%20would%20like%20to%20discuss%20growth%20marketing.",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL || "https://kannan-portfolio-zeta.vercel.app",
+  portraitSrc: "/images/kannan-portrait.webp",
+  avatarSrc: "/images/kannan-avatar.webp",
+  resumePdfHref: "/Kannan-S-Resume.pdf",
   languages: ["Tamil (Native)", "English (Fluent)", "Telugu (Conversational)"],
 };
 
-export const heroMetrics = [
-  { value: 13, suffix: "M+", label: "Ad Impressions Delivered" },
-  { value: 60, suffix: "+", label: "Campaigns Managed" },
-  { value: 4, suffix: "+", label: "Years Experience" },
-  { value: 2000, suffix: "+", label: "Students Trained" },
-];
-
-export const brands = [
-  { name: "Ebenezer Group of Institutions", sector: "Higher Education", badge: "EGI" },
-  { name: "YES College", sector: "Education", badge: "YES" },
-  { name: "Zenvayal Pvt. Ltd.", sector: "Technology & Services", badge: "ZEN" },
-  { name: "JMJ Jewellers", sector: "Jewellery & Retail", badge: "JMJ" },
-  { name: "Astroblack Technologies", sector: "Software & Digital", badge: "AST" },
-  { name: "Unavify", sector: "Digital Platform", badge: "UNV" },
-  { name: "Wearz", sector: "Apparel & Commerce", badge: "WRZ" },
-  { name: "Edblack", sector: "EdTech", badge: "EDB" },
-];
-
-export const services: ServicePillar[] = [
+export const heroStats = [
   {
-    slug: "paid-media",
-    num: "01",
-    title: "Performance Paid Media",
-    shortTitle: "Meta & Google Ads",
-    tagline: "Full-funnel paid acquisition engineered for qualified leads and predictable CAC.",
-    description:
-      "End-to-end Meta Ads and Google Search/Display management—from audience architecture and creative split-testing to WhatsApp/CRM lead routing and ROAS optimization.",
-    highlights: [
-      "Meta Ads & Lead Form / WhatsApp Funnels",
-      "Google Search, Display & High-Intent Capture",
-      "Retargeting & Weekly CPL/ROAS Optimization",
-    ],
-    whatsIncluded: [
-      "Account audit, pixel/CAPI & conversion tracking setup",
-      "Audience segmentation (broad, lookalike, interest & remarketing)",
-      "Multi-variant ad copy and creative hook testing",
-      "Landing page & lead-form friction optimization",
-      "Weekly pacing, CPL, and conversion reporting",
-    ],
-    process: [
-      { step: "01", title: "Audit & Funnel Map", detail: "Review historical ad data, unit economics, and conversion leaks." },
-      { step: "02", title: "Tracking & Structure", detail: "Configure clean Meta Pixel/CAPI, GA4 events, and UTM governance." },
-      { step: "03", title: "Creative & Copy Launch", detail: "Deploy 3–5 distinct visual hooks and intent-matched ad sets." },
-      { step: "04", title: "Scale Winners", detail: "Kill underperformers early and shift budget to lowest-CPL pockets." },
-    ],
-    goodFitFor: [
-      "Colleges & institutions scaling seasonal admissions inquiries",
-      "Local & regional brands wanting qualified WhatsApp/call leads",
-      "E-commerce & retail stores growing festive and evergreen sales",
-    ],
-    tools: ["Meta Ads Manager", "Google Ads", "Meta Pixel & CAPI", "Google Tag Manager", "GA4"],
+    value: "13M+",
+    label: "Combined Campaign Impressions",
+    detail: "Finance (9.7M+), JMJ Jewellers (3.5M+) & Wearz/Textile (121K+)",
   },
   {
-    slug: "seo",
-    num: "02",
-    title: "Search & Local Growth",
-    shortTitle: "SEO & Google Business",
-    tagline: "Capture high-intent organic search demand and dominate local map packs.",
+    value: "60+",
+    label: "Campaigns Managed",
+    detail: "Freelance, agency & institutional execution since 2022",
+  },
+  {
+    value: "4+",
+    label: "Years of Combined Experience",
+    detail: "Freelance, Operations & Training since 2022 · 2+ Years Dedicated In-house",
+  },
+  {
+    value: "2,000+",
+    label: "Students Trained",
+    detail: "Naan Mudhalvan Scheme Digital Marketing Trainer",
+  },
+];
+
+// 8 Original Client Logos Recovered & Verified in /public/images/logos/
+export const verifiedLogoClients: ClientLogo[] = [
+  {
+    name: "Ebenezer Group of Institutions",
+    sector: "Higher Education",
+    engagementNote: "Admissions & Multi-Campus Growth",
+    logoPath: "/images/logos/ebenezer.webp",
+    alt: "Ebenezer Group of Institutions original logo",
+  },
+  {
+    name: "Livingstone Foundation College of Nursing",
+    sector: "Nursing & Healthcare Education",
+    engagementNote: "Admissions Campaign Support",
+    logoPath: "/images/logos/livingstone.webp",
+    alt: "Livingstone Foundation College of Nursing original logo",
+  },
+  {
+    name: "Zenvayal",
+    sector: "Technology & Services",
+    engagementNote: "Social Strategy & Lead Campaigns",
+    logoPath: "/images/logos/zenvayal.webp",
+    alt: "Zenvayal original logo",
+  },
+  {
+    name: "Astroblack Technologies",
+    sector: "Software & Digital",
+    engagementNote: "Content & Creative Execution",
+    logoPath: "/images/logos/astroblack.webp",
+    alt: "Astroblack Technologies original logo",
+  },
+  {
+    name: "JMJ Jewellers",
+    sector: "Jewellery & Retail",
+    engagementNote: "3.3M+ Reach · 3.5M+ Impressions",
+    logoPath: "/images/logos/jmj-jewellers.webp",
+    alt: "JMJ Jewellers original logo",
+  },
+  {
+    name: "Unavify",
+    sector: "Digital Platform",
+    engagementNote: "Brand & Campaign Support",
+    logoPath: "/images/logos/unavify.webp",
+    alt: "Unavify original logo",
+  },
+  {
+    name: "Wearz",
+    sector: "Apparel & Textiles",
+    engagementNote: "105K+ Reach · Retargeting Funnels",
+    logoPath: "/images/logos/wearz.webp",
+    alt: "Wearz original logo",
+  },
+  {
+    name: "Edblack",
+    sector: "EdTech",
+    engagementNote: "Digital Marketing Engagement",
+    logoPath: "/images/logos/edblack.webp",
+    alt: "Edblack original logo",
+  },
+];
+
+// Additional Verified Clients (awaiting original logo files from Kannan — no fake logos generated)
+export const pendingLogoClients: PendingClient[] = [
+  {
+    name: "YES College",
+    sector: "Higher Education",
+    engagementNote: "Admissions Marketing",
+  },
+  {
+    name: "Magizhmathi",
+    sector: "Brand Engagement",
+    engagementNote: "Digital Marketing",
+  },
+  {
+    name: "Virtuhive",
+    sector: "Technology & Services",
+    engagementNote: "Performance & Growth",
+  },
+  {
+    name: "Sakthi Crackers",
+    sector: "Seasonal Retail",
+    engagementNote: "Campaign Marketing",
+  },
+  {
+    name: "Surya Cabs",
+    sector: "Local Mobility",
+    engagementNote: "Lead & Local Visibility",
+  },
+  {
+    name: "Zorba Estates",
+    sector: "Real Estate",
+    engagementNote: "Lead Generation",
+  },
+];
+
+export const services: ServiceItem[] = [
+  {
+    slug: "meta-ads",
+    num: "01",
+    iconKey: "meta",
+    title: "Meta Ads & Performance Marketing",
+    shortTitle: "Meta Ads",
+    tagline:
+      "Full-funnel Facebook & Instagram acquisition engineered for qualified leads and brand scale.",
     description:
-      "Unified technical SEO, content structure, and Google Business Profile optimization so customers actively searching for your services find and trust you first.",
-    highlights: [
-      "On-Page & Technical SEO Architecture",
-      "Google Business Profile & Local Map Ranking",
-      "High-Intent Service & Location Page Strategy",
+      "Structured prospecting, creative testing, WhatsApp/Instant Form funnels, and warm retargeting inside Meta Ads Manager.",
+    deliverables: [
+      "Audience architecture & Pixel / CAPI setup",
+      "Creative hook & copy split-testing",
+      "Weekly CPL, reach & pacing optimization",
     ],
     whatsIncluded: [
-      "Keyword intent mapping for service and regional queries",
-      "Title, meta, schema, internal linking, and speed hygiene",
-      "Google Business Profile optimization, categories & posting cadence",
-      "Local citation consistency and review growth workflows",
-      "Search Console impressions, clicks & ranking reports",
+      "Campaign structure across cold, warm, and retargeting tiers",
+      "Lead form, website conversion, and Click-to-WhatsApp funnels",
+      "Meta Pixel & Conversion API verification",
+      "Creative fatigue monitoring and weekly budget reallocation",
     ],
     process: [
-      { step: "01", title: "Technical & Local Audit", detail: "Identify crawl issues, keyword gaps, and map-pack opportunities." },
-      { step: "02", title: "On-Page Restructure", detail: "Optimize landing pages around commercial and local search intent." },
-      { step: "03", title: "GBP Authority", detail: "Upgrade photos, services, Q&A, and local posting signals." },
-      { step: "04", title: "Compound & Measure", detail: "Track non-branded clicks, calls, and direction requests monthly." },
+      { step: "01", title: "Account & Funnel Audit", detail: "Identify wasted spend, overlap, and tracking gaps." },
+      { step: "02", title: "Audience & Offer Map", detail: "Align regional, lookalike, and interest clusters to your offer." },
+      { step: "03", title: "Creative Matrix Launch", detail: "Deploy multiple static and Reel hooks for fast winner discovery." },
+      { step: "04", title: "Scale Winners", detail: "Shift budget toward lowest-cost, highest-intent ad sets." },
     ],
     goodFitFor: [
-      "Institutions & clinics competing in Bangalore / Tamil Nadu search",
-      "Multi-location service businesses relying on calls & walk-ins",
-      "B2B & SaaS startups reducing dependency on paid ads alone",
+      "Colleges & institutions running seasonal admissions drives",
+      "Jewellery, retail, and D2C brands scaling festive & evergreen demand",
+      "Service businesses wanting predictable WhatsApp & call inquiries",
     ],
-    tools: ["Google Search Console", "Google Business Profile", "SEMrush", "GA4", "PageSpeed Insights"],
+    tools: ["Meta Ads Manager", "Meta Pixel & CAPI", "Instagram & Facebook Placements", "GA4"],
+  },
+  {
+    slug: "google-ads",
+    num: "02",
+    iconKey: "google",
+    title: "Google Ads",
+    shortTitle: "Google Ads",
+    tagline:
+      "Capture high-intent searchers actively looking for your courses, products, or services.",
+    description:
+      "Intent-segmented Google Search & Display campaigns with tight negative-keyword hygiene and conversion tracking.",
+    deliverables: [
+      "High-intent keyword & match-type architecture",
+      "Responsive search ad copy & extensions",
+      "Conversion tracking & search-term pruning",
+    ],
+    whatsIncluded: [
+      "Commercial keyword research and negative keyword lists",
+      "Tightly themed ad groups matched to landing sections",
+      "Google Tag Manager & Google Ads conversion verification",
+      "Weekly bid, Quality Score, and search-term optimization",
+    ],
+    process: [
+      { step: "01", title: "Search Intent Mapping", detail: "Separate high-intent buyer terms from broad informational clicks." },
+      { step: "02", title: "Campaign Build", detail: "Structure exact/phrase ad groups with tailored ad extensions." },
+      { step: "03", title: "Tracking Setup", detail: "Track calls, form submissions, and WhatsApp clicks cleanly." },
+      { step: "04", title: "Search Term Pruning", detail: "Cut irrelevant queries weekly to protect ad spend." },
+    ],
+    goodFitFor: [
+      "Educational institutions targeting course & location searches",
+      "Real estate, healthcare, and local service providers",
+      "B2B teams capturing active solution demand",
+    ],
+    tools: ["Google Ads", "Google Tag Manager", "Google Keyword Planner", "GA4"],
+  },
+  {
+    slug: "seo-gbp",
+    num: "03",
+    iconKey: "seo",
+    title: "SEO & Google Business Profile",
+    shortTitle: "SEO & GBP",
+    tagline:
+      "Compound organic search visibility and dominate local Google Maps discovery.",
+    description:
+      "Technical SEO, on-page keyword optimization, and Google Business Profile management built to drive inbound calls without ongoing ad spend.",
+    deliverables: [
+      "Technical & on-page SEO optimization",
+      "Google Business Profile local map ranking",
+      "Search Console tracking & intent pages",
+    ],
+    whatsIncluded: [
+      "Site metadata, heading hierarchy, internal links & schema markup",
+      "Local keyword optimization for Bangalore & regional searches",
+      "Google Business Profile categories, services, posts & review workflows",
+      "Google Search Console indexing & query performance tracking",
+    ],
+    process: [
+      { step: "01", title: "Crawl & Local Audit", detail: "Spot technical blockers, duplicate titles, and GBP gaps." },
+      { step: "02", title: "On-Page Restructure", detail: "Align pages to real commercial and local search queries." },
+      { step: "03", title: "GBP Authority", detail: "Optimize business profile details, media, and regular updates." },
+      { step: "04", title: "Measure & Compound", detail: "Track impressions, map actions, and non-branded clicks." },
+    ],
+    goodFitFor: [
+      "Institutions, clinics, and local businesses competing on Google Maps",
+      "Brands wanting sustainable organic leads alongside paid campaigns",
+    ],
+    tools: ["Google Search Console", "Google Business Profile", "GA4", "Technical SEO"],
   },
   {
     slug: "social-media",
-    num: "03",
-    title: "Social Strategy & Content",
-    shortTitle: "Social & Content Systems",
-    tagline: "Turn brand channels into consistent trust engines that support paid conversion.",
+    num: "04",
+    iconKey: "social",
+    title: "Social Media Marketing",
+    shortTitle: "Social Media",
+    tagline:
+      "Consistent brand storytelling and platform presence that builds trust before the click.",
     description:
-      "Structured content pillars, editorial calendars, and community positioning built to warm up prospects before they ever click an ad.",
-    highlights: [
-      "Monthly Content Pillars & Editorial Calendars",
-      "Founder, Campus & Brand Storytelling",
-      "Organic-to-Paid Funnel Alignment",
+      "End-to-end Instagram, Facebook, and LinkedIn channel management connecting organic authority with paid campaign goals.",
+    deliverables: [
+      "Monthly content pillars & posting calendar",
+      "Platform-native captions, hooks & hashtags",
+      "Audience engagement & insights reporting",
     ],
     whatsIncluded: [
-      "Channel positioning & visual tone guidelines",
-      "Weekly content calendar across Instagram, LinkedIn & Facebook",
-      "Hook-driven captions, carousel outlines & campaign themes",
-      "Engagement tracking & top-performing format analysis",
+      "Channel audit and brand voice alignment",
+      "Structured weekly publishing across Instagram, Facebook & LinkedIn",
+      "Campaign tie-ins for admissions, launches, and seasonal offers",
+      "Monthly reach, save/share, and follower growth insights",
     ],
     process: [
-      { step: "01", title: "Audience & Brand Voice", detail: "Define content pillars aligned with buyer questions and objections." },
-      { step: "02", title: "Calendar & Scripting", detail: "Plan monthly mix of educational, proof, and offer posts." },
-      { step: "03", title: "Publish & Amplify", detail: "Coordinate organic posting with paid boost of top performers." },
-      { step: "04", title: "Iterate on Retention", detail: "Double down on saves, shares, and profile-to-DM actions." },
+      { step: "01", title: "Channel Audit", detail: "Review existing engagement, bio clarity, and audience signals." },
+      { step: "02", title: "Pillar Design", detail: "Balance proof, educational, culture, and offer posts." },
+      { step: "03", title: "Calendar Execution", detail: "Maintain steady weekly cadence without last-minute scrambling." },
+      { step: "04", title: "Amplify Winners", detail: "Identify top organic posts ready for paid boosting." },
     ],
     goodFitFor: [
-      "Growing brands lacking consistent social presence or direction",
-      "Educational institutions showcasing campus life & student outcomes",
-      "Founders and B2B teams building authority alongside paid campaigns",
+      "Education groups, tech companies, and retail brands building daily trust",
+      "Founders wanting cohesive social channels aligned with paid ads",
     ],
-    tools: ["Meta Business Suite", "Instagram Insights", "LinkedIn", "Notion", "Canva"],
+    tools: ["Meta Business Suite", "Instagram Insights", "LinkedIn", "Canva"],
   },
   {
-    slug: "creative-reels",
-    num: "04",
-    title: "Ad Creatives & Reels Production",
-    shortTitle: "Design & Video Reels",
-    tagline: "Scroll-stopping static posters and short-form Reels engineered for ad performance.",
+    slug: "graphic-design",
+    num: "05",
+    iconKey: "design",
+    title: "Graphic Design & Ad Creatives",
+    shortTitle: "Ad Creatives",
+    tagline:
+      "High-contrast campaign posters, carousels, and ad statics built to stop the scroll.",
     description:
-      "Performance-minded graphic design and fast-paced Reels editing crafted specifically to win the first 3 seconds and lower acquisition costs.",
-    highlights: [
-      "Conversion-Focused Static Ad & Poster Design",
-      "High-Retention Promotional Reels & Shorts",
-      "Hook Variations for Creative Fatigue Prevention",
+      "Performance-focused visual design crafted for clear hierarchy, instant offer comprehension, and multi-placement readability.",
+    deliverables: [
+      "Static ad visuals & A/B hook variants",
+      "Festive, retail & admissions posters",
+      "Carousel templates & brand-safe exports",
     ],
     whatsIncluded: [
-      "Campaign key visuals, festive offers & admissions posters",
-      "9:16 Reels editing with kinetic captions, pacing & sound design",
-      "Multiple hook/thumbnail variants for Meta & YouTube testing",
-      "Brand-consistent templates for rapid weekly turnaround",
+      "Feed, Story, and Display banner sizing",
+      "Typography-led offer posters for Meta & WhatsApp sharing",
+      "Visual variations for testing multiple messaging angles",
     ],
     process: [
-      { step: "01", title: "Angle & Hook Brief", detail: "Craft visual angles rooted in customer pain points and offers." },
-      { step: "02", title: "Design & Edit", detail: "Produce clean high-contrast statics and punchy short-form cuts." },
-      { step: "03", title: "Format Adaptation", detail: "Export native ratios for Feeds, Stories, Reels, and Display." },
-      { step: "04", title: "Creative Refresh", detail: "Iterate winning frames based on thumbstop ratio and CTR." },
+      { step: "01", title: "Offer & Angle Brief", detail: "Clarify the core promise and CTA before opening the canvas." },
+      { step: "02", title: "Visual Hierarchy", detail: "Design clean focal points readable on mobile feeds in 1 second." },
+      { step: "03", title: "Multi-Ratio Export", detail: "Deliver 1:1, 4:5, and 9:16 assets cleanly." },
+      { step: "04", title: "Creative Refresh", detail: "Iterate winning layouts for subsequent campaign cycles." },
     ],
     goodFitFor: [
-      "Ad accounts suffering from creative fatigue and rising CPMs",
-      "Jewellery, fashion, and retail brands launching seasonal collections",
-      "Institutions and startups needing campaign creatives without agency lag",
+      "Ad accounts needing fast, conversion-focused poster turnarounds",
+      "Jewellery, real estate, and education launches",
     ],
-    tools: ["Adobe Premiere Pro", "CapCut", "Canva Pro", "Photoshop", "Figma"],
+    tools: ["Canva Pro", "Adobe Photoshop", "Figma"],
+  },
+  {
+    slug: "video-reels",
+    num: "06",
+    iconKey: "video",
+    title: "Video Editing & Reels Production",
+    shortTitle: "Video & Reels",
+    tagline:
+      "Hook-first 9:16 Reels and promotional edits built for retention and ad performance.",
+    description:
+      "Short-form video editing with tight pacing, readable captions, and first-3-second hooks designed for Reels and paid video placements.",
+    deliverables: [
+      "9:16 Reels & YouTube Shorts edits",
+      "Kinetic captions & sound pacing",
+      "Promotional campus & product videos",
+    ],
+    whatsIncluded: [
+      "First-3-second hook structuring and cut pacing",
+      "On-screen subtitles and clean brand lower-thirds",
+      "Multiple hook openings for paid video testing",
+    ],
+    process: [
+      { step: "01", title: "Hook Scripting", detail: "Lead with the strongest visual or question in frame one." },
+      { step: "02", title: "Tight Assembly", detail: "Cut dead air and sync transitions to audio rhythm." },
+      { step: "03", title: "Caption & Polish", detail: "Add high-contrast subtitles for sound-off scrollers." },
+      { step: "04", title: "Export & Test", detail: "Ship crisp vertical exports for organic Reels and Meta Ads." },
+    ],
+    goodFitFor: [
+      "Institutions & brands turning raw campus/product clips into high-performing Reels",
+      "Paid media campaigns needing video creative variety",
+    ],
+    tools: ["Video Editing Suite", "CapCut", "Reels Storyboarding", "Canva"],
+  },
+  {
+    slug: "content-strategy",
+    num: "07",
+    iconKey: "content",
+    title: "Content Marketing & Strategy",
+    shortTitle: "Content Strategy",
+    tagline:
+      "Messaging frameworks and campaign narratives that connect audience pain points to offers.",
+    description:
+      "Strategic content planning, ad copywriting, and landing-page messaging built to educate prospects and answer objections early.",
+    deliverables: [
+      "Messaging pillars & audience angles",
+      "Ad & landing-page copywriting",
+      "Campaign storytelling & launch themes",
+    ],
+    whatsIncluded: [
+      "Buyer objection mapping and value-proposition refinement",
+      "Ad headline/primary-text matrices for testing",
+      "Cross-channel campaign narrative alignment",
+    ],
+    process: [
+      { step: "01", title: "Audience Research", detail: "Map customer questions, doubts, and decision triggers." },
+      { step: "02", title: "Angle Matrix", detail: "Craft distinct messaging hooks for awareness vs. conversion." },
+      { step: "03", title: "Copy & Scripts", detail: "Write clear, scannable copy across ads, posts, and pages." },
+      { step: "04", title: "Review & Refine", detail: "Keep the angles driving the highest lead quality." },
+    ],
+    goodFitFor: [
+      "Brands with strong products whose messaging feels generic or unclear",
+      "Multi-campaign teams aligning ads, social, and website copy",
+    ],
+    tools: ["Copywriting Frameworks", "Notion", "Search Insights", "Meta Ad Library"],
+  },
+  {
+    slug: "lead-generation",
+    num: "08",
+    iconKey: "leads",
+    title: "Lead Generation & Conversion Optimization",
+    shortTitle: "Lead Gen & CRO",
+    tagline:
+      "End-to-end inquiry funnels from first ad impression to counselor or sales follow-up.",
+    description:
+      "Connecting ad targeting, landing UX, lead forms, WhatsApp routing, and analytics tracking so fewer high-intent prospects drop off.",
+    deliverables: [
+      "End-to-end lead funnel architecture",
+      "Form friction & WhatsApp routing setup",
+      "GA4, GTM & Pixel conversion tracking",
+    ],
+    whatsIncluded: [
+      "Landing page clarity and CTA placement audit",
+      "Lead form qualification questions to balance volume and quality",
+      "Google Tag Manager, GA4, and Meta Pixel event hygiene",
+      "Reporting structure linking channel spend to inbound inquiries",
+    ],
+    process: [
+      { step: "01", title: "Drop-Off Diagnosis", detail: "Pinpoint where clicks fail to become real inquiries." },
+      { step: "02", title: "Funnel Simplification", detail: "Align ad promise, landing hero, and form fields." },
+      { step: "03", title: "Attribution Setup", detail: "Verify every form, WhatsApp, and phone event fires cleanly." },
+      { step: "04", title: "Continuous CRO", detail: "Test form length, CTAs, and proof placement iteratively." },
+    ],
+    goodFitFor: [
+      "Education, real estate, finance, and high-ticket local services",
+      "Teams getting clicks from ads without matching inquiry volume",
+    ],
+    tools: ["GA4", "Google Tag Manager", "Meta Pixel & CAPI", "WhatsApp Business"],
   },
 ];
 
-export const caseStudies: CaseStudy[] = [
+// 6 Prioritized Case Studies (Verified Data Only — Zero Fabricated Screenshots or Numbers)
+export const caseStudies: CaseStudyItem[] = [
   {
     slug: "admissions",
     num: "01",
-    title: "Multi-Institution Admissions Lead Engine",
+    title: "Ebenezer Group & YES College — Admissions Lead Generation",
     client: "Ebenezer Group of Institutions · YES College",
-    industry: "Higher Education",
+    industry: "Higher Education & Nursing",
     category: "Paid Acquisition",
-    visualType: "admissions-funnel",
-    accent: "#D4AF7A",
-    channels: ["Meta Ads", "Google Search", "WhatsApp Funnel", "Video Reels"],
-    metrics: [
-      { value: "4", label: "Institutions Scaled" },
+    clientLogos: [
+      { src: "/images/logos/ebenezer.webp", alt: "Ebenezer Group of Institutions logo" },
+      { src: "/images/logos/livingstone.webp", alt: "Livingstone Foundation College of Nursing logo" },
+    ],
+    galleryImages: [],
+    platforms: ["Meta Ads", "Google Ads", "SEO", "Social Media", "Reels & Creatives"],
+    verifiedMetrics: [
+      { value: "4", label: "Institutions Managed" },
       { value: "Multi-Channel", label: "Meta + Google + Reels" },
-      { value: "Full-Funnel", label: "Ad to Counseling CRM" },
+      { value: "Full-Funnel", label: "Ad to Admissions Team" },
     ],
     summary:
-      "Directed multi-institution digital admissions campaigns across Ebenezer Group of Institutions, YES College, Poornaa Pragna Institute of Nursing, and Livingstone Foundation College of Nursing.",
-    challenge:
-      "Admissions cycles are highly seasonal with intense regional competition across Bangalore and neighboring states. Campaigns needed steady, counselor-ready inquiries rather than low-intent form fills.",
+      "Directed digital marketing for admissions, branding, and lead generation across Ebenezer Group of Institutions, YES College, Poornaa Pragna Institute of Nursing, and Livingstone Foundation College of Nursing (Nagaland).",
+    clientBackground:
+      "Multi-campus higher education and nursing institutions recruiting students across Bangalore and regional outreach corridors.",
+    objective:
+      "Build consistent admissions inquiry flow across multiple college brands and nursing programs through coordinated paid media, search visibility, website updates, and promotional Reels.",
+    challenges:
+      "Peak admissions seasons require managing several course verticals simultaneously while keeping inquiry relevance high for counseling teams—without relying on a single channel.",
     strategy: [
-      "Segmented campaigns by course program (Nursing, Allied Health, Degree) with program-specific messaging.",
-      "Paired high-intent Google Search ads with Meta Lead & WhatsApp click-to-chat creatives.",
-      "Used campus walkthrough Reels and student-focused visual creatives to build parent & student trust.",
+      "Separated campaigns across Meta Ads and Google Ads by institution and program stream.",
+      "Paired regional search demand capture with campus-life Reels and admissions posters.",
+      "Supported campaign landing updates, social platforms, and SEO hygiene concurrently.",
     ],
     execution: [
-      "Structured regional geo-targeting and vernacular-friendly creative hooks.",
-      "Aligned lead capture forms with rapid counselor follow-up workflows.",
-      "Continuously rotated static posters and Reels hooks to prevent seasonal ad fatigue.",
+      "Executed ongoing Google Ads and Meta Ads admissions campaigns across 4 institutions.",
+      "Produced promotional creatives, Reels, and video assets aligned with seasonal deadlines.",
+      "Monitored campaign performance and adjusted creatives and targeting across cycles.",
     ],
     deliverables: [
-      "Multi-campus paid media architecture",
-      "Program-specific landing & lead form flows",
-      "Admissions posters & promotional Reels",
-      "Weekly pacing & lead quality review",
+      "Multi-institution Meta & Google Ads management",
+      "Admissions posters, Reels & video content",
+      "Website updates & SEO alignment",
+      "Ongoing performance monitoring",
     ],
-    outcomeNote:
-      "Sustained multi-institution inquiry flow across peak admissions windows with unified creative and performance execution.",
+    resultNote:
+      "Delivered integrated multi-campus admissions campaigns across 4 educational institutions. Campaign-level financial/CPL figures are kept private per institutional policy.",
   },
   {
-    slug: "jewellery-brand-reach",
+    slug: "jmj-jewellers",
     num: "02",
-    title: "High-Reach Jewellery Brand & Festive Campaigns",
+    title: "JMJ Jewellers — Brand Reach & Festive Campaigns",
     client: "JMJ Jewellers, Salem",
     industry: "Jewellery & Retail",
     category: "Brand & Reach",
-    visualType: "ads-dashboard",
-    accent: "#E5C185",
-    channels: ["Meta Ads", "Creative Testing", "Campaign Posters"],
-    metrics: [
-      { value: "3.3M+", label: "Unique Reach" },
-      { value: "3.5M+", label: "Ad Impressions" },
-      { value: "697+", label: "Direct Link Clicks" },
+    clientLogos: [
+      { src: "/images/logos/jmj-jewellers.webp", alt: "JMJ Jewellers original logo" },
+    ],
+    galleryImages: [],
+    platforms: ["Meta Ads", "Social Media", "Graphic Design", "Creative Testing"],
+    verifiedMetrics: [
+      { value: "3.3M+", label: "Verified Reach" },
+      { value: "3.5M+", label: "Verified Impressions" },
+      { value: "697+", label: "Verified Link Clicks" },
     ],
     summary:
-      "Scaled regional jewellery brand visibility and festive collection discovery through disciplined Meta Ads creative testing and high-craft promotional posters.",
-    challenge:
-      "Standing out in a crowded regional jewellery market where generic product posts fail to hold attention or drive store/inquiry intent.",
+      "Executed brand awareness and promotional Meta Ads campaigns for JMJ Jewellers in Salem, combining creative testing with high-visibility retail messaging.",
+    clientBackground:
+      "Regional jewellery retailer in Salem, Tamil Nadu seeking wider digital brand recall and customer engagement across festive and collection cycles.",
+    objective:
+      "Expand regional brand awareness and drive engagement through targeted Meta advertising and custom jewellery campaign creatives.",
+    challenges:
+      "Standing out in a competitive jewellery retail market where generic product uploads get scrolled past quickly.",
     strategy: [
-      "Designed collection-led static posters and video hooks tailored to festive and bridal buyers.",
-      "Tested multiple audience clusters across Salem and surrounding districts to maximize efficient reach.",
-      "Balanced broad awareness frequency with click-focused engagement ads.",
+      "Developed promotional marketing creatives and digital advertisements tailored for regional buyers.",
+      "Structured audience targeting and creative split-testing inside Meta Ads Manager.",
     ],
     execution: [
-      "Produced festive and gold-scheme campaign creatives in-house for fast turnaround.",
-      "Monitored frequency caps and creative CTR to swap low-performing placements quickly.",
+      "Designed and launched brand awareness creatives and promotional social content.",
+      "Monitored reach, impressions, and click delivery to sustain efficient regional visibility.",
     ],
     deliverables: [
-      "Meta Ads campaign architecture",
-      "Festive & bridal poster suites",
-      "Audience & creative A/B testing logs",
+      "Meta Ads brand awareness campaigns",
+      "Custom marketing creatives & digital ads",
+      "Social media promotional calendar",
     ],
-    outcomeNote:
-      "Delivered 3.3M+ reach, 3.5M+ impressions, and 697+ clicks across regional Meta campaigns.",
+    resultNote:
+      "Verified campaign delivery reached 3.3M+ people with 3.5M+ impressions and 697+ clicks across Meta awareness campaigns.",
   },
   {
-    slug: "finance-lead-engine",
+    slug: "finance-lead-generation",
     num: "03",
-    title: "Segmented Finance Lead Generation Scale",
+    title: "Finance Lead Generation Campaigns",
     client: "Financial Services Client",
     industry: "Finance",
     category: "Paid Acquisition",
-    visualType: "finance-metrics",
-    accent: "#34D399",
-    channels: ["Meta Message Ads", "Audience Segmentation", "Retargeting"],
-    metrics: [
-      { value: "5.1M+", label: "Total Reach" },
-      { value: "9.7M+", label: "Impressions" },
-      { value: "2-Tier", label: "Prospect + Retargeting" },
+    clientLogos: [],
+    galleryImages: [],
+    platforms: ["Meta Message Campaigns", "Audience Segmentation", "Performance Ads"],
+    verifiedMetrics: [
+      { value: "5.1M+", label: "Verified Reach" },
+      { value: "9.7M+", label: "Verified Impressions" },
+      { value: "Message-Led", label: "Segmented Funnel" },
     ],
     summary:
-      "Built high-volume Meta awareness and message-led lead generation campaigns with segmented audience funnels for financial services.",
-    challenge:
-      "Financial products face strict ad compliance rules and high audience skepticism, requiring clear messaging and careful segmentation to maintain delivery efficiency.",
+      "Scaled segmented Meta awareness and message-led lead generation campaigns in the finance sector, delivering high-volume reach and impressions.",
+    clientBackground:
+      "Financial services engagement requiring wide market education paired with direct message-based inquiry capture.",
+    objective:
+      "Generate large-scale qualified visibility and inbound conversation leads through segmented Meta message campaigns.",
+    challenges:
+      "Financial marketing demands clear, compliant ad messaging and careful audience segmentation to prevent wasted impressions.",
     strategy: [
-      "Separated cold awareness education from warm message-campaign conversion sets.",
-      "Built segmented audience buckets based on demographics and engagement signals.",
+      "Segmented cold and warm audience clusters inside Meta Ads Manager.",
+      "Used direct message-campaign objectives to lower friction between ad discovery and inquiry.",
     ],
     execution: [
-      "Launched compliant ad copy paired with clean informational creatives.",
-      "Scaled winning ad sets while keeping cost-per-impression efficient across 9.7M+ impressions.",
+      "Built segmented ad sets tailored to distinct prospect profiles.",
+      "Continuously tracked impression efficiency and message-campaign delivery at scale.",
     ],
     deliverables: [
-      "Segmented Meta Ads structure",
-      "Message-flow conversation starters",
-      "Retargeting audience pools",
+      "Segmented Meta message campaign structure",
+      "Compliance-safe ad messaging & targeting",
+      "Scale & frequency management",
     ],
-    outcomeNote:
-      "Generated 5.1M+ reach and 9.7M+ impressions while maintaining steady inbound message volume.",
+    resultNote:
+      "Achieved 5.1M+ verified reach and 9.7M+ verified impressions across finance lead generation campaigns.",
   },
   {
-    slug: "textile-ecommerce-growth",
+    slug: "wearz-retargeting",
     num: "04",
-    title: "Textile Traffic & Retargeting Funnel",
-    client: "Wearz & Textile Clients",
+    title: "Wearz — Textile Retargeting & Traffic Funnel",
+    client: "Wearz & Textile Vertical",
     industry: "Textiles & Apparel",
     category: "Paid Acquisition",
-    visualType: "textile-growth",
-    accent: "#60A5FA",
-    channels: ["Meta Traffic Ads", "Retargeting", "Product Creatives"],
-    metrics: [
-      { value: "105K+", label: "Targeted Reach" },
-      { value: "121K+", label: "Impressions" },
-      { value: "Full-Loop", label: "Catalog Retargeting" },
+    clientLogos: [
+      { src: "/images/logos/wearz.webp", alt: "Wearz original logo" },
+    ],
+    galleryImages: [],
+    platforms: ["Meta Traffic Ads", "Retargeting", "Visual Creatives"],
+    verifiedMetrics: [
+      { value: "105K+", label: "Verified Reach" },
+      { value: "121K+", label: "Verified Impressions" },
+      { value: "Retargeting", label: "Warm Follow-Up Loop" },
     ],
     summary:
-      "Drove qualified store traffic and repeat product visibility for apparel and textile brands using performance campaigns and warm retargeting.",
-    challenge:
-      "Apparel shoppers rarely convert on first touch—requiring cohesive product visuals and warm follow-up ads to bring window-shoppers back.",
+      "Managed performance traffic and warm retargeting campaigns for textile and apparel promotion, turning initial browsers into repeat touchpoints.",
+    clientBackground:
+      "Apparel and textile brand (Wearz) building online visibility and repeat storefront/product consideration.",
+    objective:
+      "Drive targeted apparel traffic and build a warm retargeting pool for ongoing collection visibility.",
+    challenges:
+      "Apparel buyers typically compare styles across multiple touches before inquiring or purchasing.",
     strategy: [
-      "Paired product-focused acquisition ads with dynamic warm retargeting.",
-      "Refined creative framing around fabric quality, styling, and seasonal drops.",
+      "Paired cold traffic campaigns with warm engagement retargeting ad sets.",
+      "Focused creative presentation on mobile Feed and Story placements.",
     ],
     execution: [
-      "Set up custom engagement audiences for page and post interactors.",
-      "Optimized placements for mobile feed and Stories discovery.",
+      "Set up custom engagement retargeting layers for page and post visitors.",
+      "Balanced traffic optimization with product visibility creatives.",
     ],
     deliverables: [
-      "Traffic & retargeting campaign setup",
-      "Product showcase visual creatives",
-      "Placement & audience insights",
+      "Meta traffic & retargeting setup",
+      "Apparel campaign creative formatting",
+      "Audience engagement pooling",
     ],
-    outcomeNote:
-      "Generated 105K+ reach and 121K+ impressions with structured warm retargeting.",
+    resultNote:
+      "Delivered 105K+ verified reach and 121K+ verified impressions across prospecting and retargeting ad sets.",
   },
   {
-    slug: "search-local-visibility",
+    slug: "seo-gbp",
     num: "05",
-    title: "Search & Local Discovery Optimization",
-    client: "Education & Regional Service Brands",
+    title: "SEO & Google Business Profile Projects",
+    client: "Education & Regional Service Clients",
     industry: "Education & Local SMB",
     category: "SEO & Local",
-    visualType: "seo-chart",
-    accent: "#A78BFA",
-    channels: ["On-Page SEO", "Google Business Profile", "Search Console"],
-    metrics: [
-      { value: "Local Pack", label: "GBP Optimization" },
+    clientLogos: [],
+    galleryImages: [],
+    platforms: ["Technical & On-Page SEO", "Google Business Profile", "Search Console"],
+    verifiedMetrics: [
+      { value: "Local + Search", label: "Dual Visibility" },
       { value: "On-Page", label: "Intent Mapping" },
-      { value: "Organic", label: "Zero-Ad-Spend Calls" },
+      { value: "GBP", label: "Map Pack Hygiene" },
     ],
     summary:
-      "Improved regional search presence and Google Maps discoverability through clean on-page SEO fundamentals and active Google Business Profile management.",
-    challenge:
-      "Local prospects searching high-intent terms like college courses or regional services were landing on competitors due to unoptimized listings and thin page metadata.",
+      "Implemented on-page SEO updates, keyword-intent alignment, and Google Business Profile optimization across educational and regional service engagements.",
+    clientBackground:
+      "Institutions and local service businesses looking to capture organic Google Search and Google Maps inquiries alongside paid media.",
+    objective:
+      "Improve discoverability for commercial and regional search terms through clean website SEO fundamentals and Google Business Profile structure.",
+    challenges:
+      "Many local websites lack proper heading structure, metadata clarity, and active Google Business Profile updates—losing high-intent searchers to competitors.",
     strategy: [
-      "Mapped commercial and regional keywords to dedicated service/program sections.",
-      "Standardized Google Business Profile categories, service lists, photos, and update cadence.",
+      "Audited metadata, heading hierarchy, internal links, and local service descriptions.",
+      "Standardized Google Business Profile categories, service listings, and media updates.",
     ],
     execution: [
-      "Audited Search Console coverage, title tags, heading structure, and local citations.",
-      "Aligned organic landing copy with paid search queries to improve Quality Score too.",
+      "Implemented website SEO updates coordinated with Search Console monitoring.",
+      "Aligned organic page messaging with paid Google Search themes for consistent user experience.",
     ],
     deliverables: [
-      "Keyword & technical SEO audit",
-      "On-page copy & metadata updates",
-      "Google Business Profile playbook",
+      "On-page SEO & metadata cleanup",
+      "Google Business Profile optimization",
+      "Keyword-to-page intent mapping",
     ],
-    outcomeNote:
-      "Strengthened non-paid search visibility and local discovery across Bangalore & Tamil Nadu service queries.",
+    resultNote:
+      "Strengthened organic search and local Google Maps readiness across regional and institutional campaigns without publishing unverified ranking percentages.",
   },
   {
-    slug: "social-creative-reels",
+    slug: "zenvayal-astroblack",
     num: "06",
-    title: "Social Strategy, Posters & Reels Systems",
-    client: "Zenvayal · AstroBlack · Ebenezer Group",
-    industry: "Tech & Education",
-    category: "Creative & Reels",
-    visualType: "creative-reels",
-    accent: "#F472B6",
-    channels: ["Instagram Reels", "Graphic Design", "Content Strategy"],
-    metrics: [
-      { value: "3+ Brands", label: "Active Creative Systems" },
-      { value: "9:16 Reels", label: "Hook-First Edits" },
-      { value: "End-to-End", label: "Script to Export" },
+    title: "Zenvayal & AstroBlack — Social Media and Creative Campaigns",
+    client: "Zenvayal Pvt. Ltd. · AstroBlack",
+    industry: "Technology & Digital Services",
+    category: "Creative & Social",
+    clientLogos: [
+      { src: "/images/logos/zenvayal.webp", alt: "Zenvayal original logo" },
+      { src: "/images/logos/astroblack.webp", alt: "Astroblack Technologies original logo" },
+    ],
+    galleryImages: [],
+    platforms: ["Social Media Marketing", "Content Strategy", "Graphic Design", "Video & Reels"],
+    verifiedMetrics: [
+      { value: "2 Brands", label: "Zenvayal + AstroBlack" },
+      { value: "12 Months", label: "Dec 2024 – Nov 2025" },
+      { value: "Multi-Format", label: "Social, Video & Leads" },
     ],
     summary:
-      "Built consistent social content calendars, promotional Reels, and high-contrast campaign posters uniting brand storytelling with performance hooks.",
-    challenge:
-      "In-house teams often treat design and performance separately—resulting in pretty posts that don't convert or hard-sell ads that feel generic.",
+      "Managed social media marketing, content campaigns, digital creatives, videos, and lead-generation support for both Zenvayal and AstroBlack during a full-year tenure at Zenvayal Pvt. Ltd.",
+    clientBackground:
+      "Multi-brand technology and service organization managing distinct brand identities across Zenvayal and AstroBlack.",
+    objective:
+      "Maintain consistent brand visibility, produce promotional visuals and videos, and support customer engagement and lead-generation initiatives across both brands.",
+    challenges:
+      "Balancing two distinct brand voices and visual identities simultaneously while shipping steady social and promotional content.",
     strategy: [
-      "Combined brand-safe visual systems with performance copywriting principles.",
-      "Scripted and edited short-form Reels built around a 3-second visual/caption hook.",
+      "Built separate content and visual creative workflows for Zenvayal and AstroBlack.",
+      "Connected organic social storytelling with lead generation and engagement initiatives.",
     ],
     execution: [
-      "Managed monthly content calendars for Zenvayal, AstroBlack, and institutional channels.",
-      "Delivered multi-ratio assets ready for organic publishing and paid amplification.",
+      "Managed social media calendars, graphic creatives, videos, and promotional materials.",
+      "Coordinated content marketing efforts to steadily elevate brand visibility.",
     ],
     deliverables: [
-      "Monthly social content calendars",
-      "Reels editing & motion captions",
-      "Campaign poster & carousel systems",
+      "Multi-brand social media management",
+      "Digital creatives & promotional videos",
+      "Content marketing & lead-gen support",
     ],
-    outcomeNote:
-      "Elevated brand consistency and creative turnaround across tech, education, and freelance engagements.",
+    resultNote:
+      "Sustained multi-brand content and promotional execution across Zenvayal and AstroBlack from Dec 2024 to Nov 2025.",
   },
 ];
 
-export const processSteps = [
-  {
-    num: "01",
-    title: "Audit & Research",
-    desc: "Diagnose account leaks, competitor positioning, and unit economics before spending a rupee.",
-  },
-  {
-    num: "02",
-    title: "Channel Strategy",
-    desc: "Map the right mix of Meta, Google Search, SEO, and WhatsApp funnels to your buyer journey.",
-  },
-  {
-    num: "03",
-    title: "Creative & Launch",
-    desc: "Produce scroll-stopping posters, Reels, and intent-matched copy across clean campaign tiers.",
-  },
-  {
-    num: "04",
-    title: "Track & Attribute",
-    desc: "Verify Pixel/CAPI, GA4 events, and UTM hygiene so every lead ties back to its source.",
-  },
-  {
-    num: "05",
-    title: "Optimise & Scale",
-    desc: "Cut wasted spend weekly, refresh creative hooks, and scale winning audience pockets.",
-  },
-];
-
+// Editable Employment Timeline — Ebenezer Group status kept non-assumed & pending user confirmation
 export const experiences: ExperienceItem[] = [
   {
-    period: "Nov 2025 — Present",
+    id: "ebenezer",
+    period: "Nov 2025 — Official Relieving Date Pending",
+    statusBadge: "Transition Pending",
     role: "Digital Marketing Manager",
     company: "Ebenezer Group of Institutions",
-    location: "Bangalore, India",
+    location: "Bangalore, Karnataka",
     summary:
-      "Leading digital growth and admissions marketing across multiple institutions including YES College, Poornaa Pragna Institute of Nursing, and Livingstone Foundation College of Nursing.",
-    highlights: [
-      "Directing full-funnel Meta Ads, Google Search, SEO, and Reels production for admissions.",
-      "Coordinating creative, content, and counseling teams for high-intent inquiry conversion.",
+      "Directed digital marketing across Ebenezer Group of Institutions, YES College, Poornaa Pragna Institute of Nursing, and Livingstone Foundation College of Nursing (Nagaland). Transition status is kept editable pending official relieving confirmation.",
+    responsibilities: [
+      "Managed digital marketing for admissions, branding, and lead generation.",
+      "Executed Google Ads and Meta Ads campaigns across institutions.",
+      "Handled social media platforms, SEO, and website updates.",
+      "Created creatives, reels, videos, and promotional content; monitored and optimized campaign performance.",
     ],
-    tags: ["Team Leadership", "Meta Ads", "Google Ads", "Admissions Growth"],
-    isCurrent: true,
+    tags: ["Admissions Growth", "Meta Ads", "Google Ads", "SEO & Reels"],
+    isEditableStatus: true,
   },
   {
+    id: "naan-mudhalvan",
     period: "Jul 2025 — Oct 2025",
     role: "Digital Marketing Trainer (Part-Time)",
     company: "Naan Mudhalvan Scheme",
     location: "Tamil Nadu",
     summary:
-      "Trained 2,000+ college students in practical digital marketing—covering Meta Ads, Google Ads, SEO fundamentals, and campaign execution.",
-    highlights: [
-      "Delivered hands-on workshops translating real agency workflows into student-ready skills.",
-      "Mentored cohorts on live campaign structure, analytics, and career readiness.",
+      "Trained 2,000+ college students in practical Digital Marketing fundamentals and live campaign workflows.",
+    responsibilities: [
+      "Trained 2,000+ students in Digital Marketing.",
+      "Conducted hands-on sessions on SEO, Google Ads, Meta Ads, and Social Media Marketing.",
+      "Managed program reporting and student engagement.",
     ],
-    tags: ["2,000+ Students Trained", "Curriculum Delivery", "Mentorship"],
+    tags: ["2,000+ Students Trained", "SEO & Paid Ads Training", "Mentorship"],
   },
   {
+    id: "zenvayal",
     period: "Dec 2024 — Nov 2025",
     role: "Digital Marketing Executive",
     company: "Zenvayal Pvt. Ltd.",
     location: "India",
     summary:
-      "Executed multi-channel performance marketing, SEO, and social content strategies for Zenvayal and AstroBlack.",
-    highlights: [
-      "Built paid acquisition and organic social systems across B2B and tech verticals.",
-      "Managed campaign optimization, creative briefs, and lead reporting.",
+      "Managed multi-brand digital marketing, social media, and creative campaigns for Zenvayal and AstroBlack.",
+    responsibilities: [
+      "Managed social media marketing and content campaigns across Zenvayal & AstroBlack.",
+      "Created digital creatives, videos, and promotional materials.",
+      "Supported lead generation, customer engagement, and strategic content visibility.",
     ],
-    tags: ["Performance Marketing", "SEO", "Social Strategy", "AstroBlack"],
+    tags: ["Zenvayal & AstroBlack", "Social Media", "Creatives & Lead Gen"],
   },
   {
+    id: "jmj-jewellers",
     period: "Jun 2024 — Oct 2024",
     role: "Digital Marketing Executive",
     company: "JMJ Jewellers",
     location: "Salem, Tamil Nadu",
     summary:
-      "Spearheaded regional brand awareness and festive campaigns generating 3.3M+ reach and 3.5M+ impressions through Meta Ads and custom creatives.",
-    highlights: [
-      "Designed campaign creatives and split-tested regional audience clusters.",
-      "Tracked reach, engagement, and store-inquiry performance across festive launches.",
+      "Executed brand awareness and promotional Meta Ads campaigns generating 3.3M+ reach and 3.5M+ impressions.",
+    responsibilities: [
+      "Executed digital marketing campaigns for brand awareness and engagement.",
+      "Managed social media content and promotional activities.",
+      "Created marketing creatives, digital advertisements, and targeted customer-engagement campaigns.",
     ],
-    tags: ["3.3M+ Reach", "Meta Ads", "Creative Direction"],
+    tags: ["3.3M+ Reach", "Meta Ads", "Marketing Creatives"],
   },
   {
+    id: "freelance",
     period: "2022 — Present",
+    statusBadge: "Ongoing Practice",
     role: "Freelance Digital Marketer & Content Creator",
     company: "Kannan Digital (Independent)",
     location: "Bangalore & Remote",
     summary:
-      "Partnered with 60+ client campaigns across 8+ industries—spanning education, jewellery, finance, healthcare, textiles, GPS tracking, dash cams, and videography.",
-    highlights: [
-      "Delivered end-to-end ad management, lead funnels, SEO, posters, and Reels.",
-      "Achieved 5.1M+ reach (9.7M+ impressions) in finance and 105K+ reach in textile campaigns.",
+      "Managed 60+ client marketing campaigns across education, finance, healthcare, retail, real estate, textiles, and local services.",
+    responsibilities: [
+      "Managed 60+ client marketing campaigns end to end.",
+      "Delivered SEO, paid ads, social media marketing, and branding services.",
+      "Created creatives, videos, and promotional content tailored to client growth goals.",
     ],
-    tags: ["60+ Campaigns", "8+ Industries", "Full-Stack Growth"],
-    isCurrent: true,
+    tags: ["60+ Campaigns", "Multi-Industry", "Full-Stack Execution"],
   },
   {
+    id: "mahendra",
     period: "2022 — 2024",
     role: "Client Operations Executive",
     company: "Mahendra Next Wealth IT India Pvt. Ltd.",
     location: "Tamil Nadu",
     summary:
-      "Managed client operations, structured communication workflows, and process adherence—building the analytical rigor behind current marketing leadership.",
-    highlights: [
-      "Maintained high SLA accuracy and stakeholder coordination in an IT operations environment.",
+      "Supported international client operations, backend coordination, and structured reporting workflows.",
+    responsibilities: [
+      "Supported international client operations and reporting processes.",
+      "Managed customer support, documentation, and backend workflow coordination.",
+      "Ensured quality service delivery and operational efficiency.",
     ],
-    tags: ["Client Operations", "Process Rigor", "Reporting"],
+    tags: ["Client Operations", "Reporting", "Workflow Management"],
   },
 ];
 
-export const education = [
+export const educationItems = [
   {
-    degree: "MBA — Marketing Management",
-    institution: "Alagappa University",
+    degree: "MBA — Marketing Management (Distance Education)",
+    institution: "Alagappa University, Karaikudi",
     period: "2025 — 2027",
   },
   {
-    degree: "B.Com (Bachelor of Commerce)",
+    degree: "Bachelor of Commerce (B.Com)",
     institution: "Mahendra Arts & Science College",
     period: "2019 — 2022",
   },
 ];
 
 export const certifications = [
-  { title: "Digital Marketing Certification", issuer: "GUVI Zen Class", focus: "Performance, SEO & Analytics" },
-  { title: "Digital Marketing Specialization", issuer: "IPCS Global Institute", focus: "Paid Media & Campaign Strategy" },
-  { title: "Meta Ads & Blueprint Ecosystem", issuer: "Meta", focus: "Audience Architecture & CAPI" },
-  { title: "Google Ads & Analytics (GA4)", issuer: "Google", focus: "Search Intent & Conversion Tracking" },
+  {
+    title: "Advanced Digital Marketing Certification",
+    issuer: "GUVI Zen Class",
+    focus: "Performance Marketing, SEO & Analytics",
+  },
+  {
+    title: "Digital Marketing Certification",
+    issuer: "IPCS Global Institute, Salem",
+    focus: "Paid Ads, Social Media & Campaign Strategy",
+  },
 ];
 
 export const toolkitCategories = [
   {
     id: "performance",
-    label: "Performance Ads",
-    headline: "Built to lower CPL and scale profitable acquisition.",
+    label: "Performance Marketing",
+    headline: "Media buying structured around real inquiries and cost efficiency.",
     description:
-      "Hands-on media buying across Meta and Google ecosystems—structuring campaigns cleanly so algorithms optimize toward real business outcomes.",
-    tools: ["Meta Ads Manager", "Google Ads (Search & Display)", "Meta Pixel & CAPI", "Audience Segmentation", "A/B Creative Testing", "Retargeting Funnels"],
+      "Hands-on campaign architecture across Meta and Google ecosystems—balancing audience targeting, budget pacing, and lead-funnel quality.",
+    items: [
+      "Meta Ads",
+      "Google Ads",
+      "Campaign Management",
+      "Lead Generation",
+    ],
   },
   {
     id: "seo",
-    label: "SEO & Local",
-    headline: "Capture ready-to-buy searchers without paying for every click.",
+    label: "SEO",
+    headline: "Organic search visibility and local discovery that compound over time.",
     description:
-      "Practical technical hygiene, search intent mapping, and Google Business Profile optimization built for regional and service-based visibility.",
-    tools: ["Google Search Console", "Google Business Profile", "On-Page & Schema SEO", "Keyword Intent Mapping", "Local Map Pack Strategy", "SEMrush"],
+      "Practical technical and on-page search hygiene paired with Google Business Profile optimization for high-intent regional queries.",
+    items: [
+      "Technical SEO",
+      "On-Page SEO",
+      "Keyword Research",
+      "Google Business Profile",
+    ],
   },
   {
     id: "creative",
-    label: "Creative & Video",
-    headline: "Creative is the lever that makes media buying work.",
+    label: "Creative",
+    headline: "Scroll-stopping visuals and Reels engineered for ad performance.",
     description:
-      "Rapid design and short-form video production focused on thumbstop hooks, clear value props, and visual consistency across placements.",
-    tools: ["Adobe Premiere Pro", "Canva Pro", "CapCut", "Photoshop", "9:16 Reels Storytelling", "Carousel & Poster Systems"],
+      "In-house graphic design and short-form video production built to maintain visual quality and prevent ad creative fatigue.",
+    items: [
+      "Canva",
+      "Graphic Design",
+      "Video Editing",
+      "Reels Production",
+    ],
   },
   {
     id: "analytics",
-    label: "Analytics & CRO",
-    headline: "Decisions driven by attribution, not guesswork.",
+    label: "Analytics",
+    headline: "Attribution clarity from first impression to inbound lead.",
     description:
-      "Clean tracking infrastructure from click to WhatsApp or CRM lead—giving stakeholders clear visibility into cost, volume, and funnel drop-offs.",
-    tools: ["Google Analytics 4 (GA4)", "Google Tag Manager", "UTM Governance", "Lead Funnel Audits", "Looker / Reporting Sheets", "Landing Page UX"],
-  },
-];
-
-export const impactHighlights = [
-  {
-    tag: "Institutional Leadership",
-    metric: "4+ Campuses Unified",
-    title: "Ebenezer Group & YES College",
-    detail:
-      "Centralized paid media, creative production, and admissions tracking across multiple nursing and degree institutions—replacing scattered vendor work with one accountable growth engine.",
-  },
-  {
-    tag: "Verified Ad Scale",
-    metric: "13M+ Impressions",
-    title: "Finance, Jewellery & Textile Verticals",
-    detail:
-      "Delivered 9.7M+ impressions in finance lead campaigns, 3.5M+ impressions for JMJ Jewellers, and structured retargeting funnels across 60+ freelance client campaigns.",
-  },
-  {
-    tag: "Education & Mentorship",
-    metric: "2,000+ Students Trained",
-    title: "Naan Mudhalvan Digital Marketing Trainer",
-    detail:
-      "Selected to train 2,000+ students in practical Meta Ads, Google Ads, and SEO execution—proving mastery by teaching real-world campaign mechanics clearly.",
+      "Clean measurement setup ensuring every Meta, Google, and website action is tracked accurately for weekly optimization.",
+    items: [
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "Meta Pixel",
+      "CAPI",
+      "Reporting",
+    ],
   },
 ];

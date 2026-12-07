@@ -1,9 +1,11 @@
 import { HeroSection } from "@/components/HeroSection";
-import { BrandProofSection } from "@/components/BrandProofSection";
+import { AboutSection } from "@/components/AboutSection";
+import { BrandsSection } from "@/components/BrandsSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { WorkSection } from "@/components/WorkSection";
+import { PortfolioSection } from "@/components/PortfolioSection";
+import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { ToolkitSection } from "@/components/ToolkitSection";
+import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
@@ -11,15 +13,19 @@ export default function Home() {
     <main>
       <HeroSection />
       <div className="section-hairline" />
-      <BrandProofSection />
+      <AboutSection />
+      <div className="section-hairline" />
+      <BrandsSection />
       <div className="section-hairline" />
       <ServicesSection />
       <div className="section-hairline" />
-      <WorkSection />
+      <PortfolioSection />
+      <div className="section-hairline" />
+      <CaseStudiesSection />
       <div className="section-hairline" />
       <ExperienceSection />
       <div className="section-hairline" />
-      <ToolkitSection />
+      <SkillsSection />
       <div className="section-hairline" />
       <ContactSection />
     </main>
