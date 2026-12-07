@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kannan S — Digital Marketing Manager & Performance Marketing Specialist based in Bangalore, India. Expert in Meta Ads, Google Ads, Lead Generation, and Digital Strategy with 60+ campaigns managed.">
+    <meta name="keywords" content="digital marketing manager, performance marketing specialist, lead generation expert, Meta Ads, Google Ads, SEO, content marketing, Bangalore, India">
+    <meta name="author" content="Kannan S">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kannan S — Digital Marketing Manager | Performance Marketing Specialist">
+    <meta property="og:description" content="Turning Marketing Spend Into Business Growth. 60+ campaigns managed across 8+ industries.">
+    <meta property="og:type" content="website">
+    <title>Kannan S — Digital Marketing Manager | Performance Marketing Specialist</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/bold/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/fill/style.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Floating Background Orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ===== STICKY NAVIGATION ===== -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo" id="nav-logo">
+                <span class="logo-accent">K</span>annan<span class="logo-dot">.</span>
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link active" id="nav-home">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link" id="nav-about">About</a></li>
+                    <li class="nav__item"><a href="#experience" class="nav__link" id="nav-experience">Experience</a></li>
+                    <li class="nav__item"><a href="#services" class="nav__link" id="nav-services">Services</a></li>
+                    <li class="nav__item"><a href="#projects" class="nav__link" id="nav-projects">Projects</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link" id="nav-contact">Contact</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close" aria-label="Close menu">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <div class="nav__actions">
+                <a href="#contact" class="btn btn--primary btn--sm" id="nav-cta">
+                    <i class="ph ph-calendar-check"></i>
+                    <span>Book a Call</span>
+                </a>
+                <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero section" id="home">
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <div class="hero__badge reveal-up">
+                        <span class="badge__dot"></span>
+                        <span>Available for Projects & Opportunities</span>
+                    </div>
+
+                    <h1 class="hero__title reveal-up" style="--delay: 0.1s">
+                        <span class="hero__headline">Turning Marketing Spend Into <span class="accent-text">Business Growth</span></span>
+                    </h1>
+
+                    <p class="hero__description reveal-up" style="--delay: 0.2s">
+                        I help businesses generate qualified leads, increase brand visibility, and drive measurable revenue growth through 
+                        <span class="typed-wrapper">
+                            <span class="typed-text" id="typed-text"></span>
+                            <span class="typed-cursor">|</span>
+                        </span>
+                    </p>
+
+                    <div class="hero__actions reveal-up" style="--delay: 0.3s">
+                        <a href="#projects" class="btn btn--primary btn--lg" id="hero-projects-btn">
+                            <span>View My Work</span>
+                            <i class="ph ph-arrow-right"></i>
+                        </a>
+                        <a href="#resume" class="btn btn--outline btn--lg" id="hero-resume-btn">
+                            <i class="ph ph-download-simple"></i>
+                            <span>Download Resume</span>
+                        </a>
+                        <a href="#contact" class="btn btn--ghost btn--lg" id="hero-call-btn">
+                            <i class="ph ph-phone-call"></i>
+                            <span>Book Strategy Call</span>
+                        </a>
+                    </div>
+
+                    <div class="hero__stats reveal-up" style="--delay: 0.4s">
+                        <div class="stat" id="stat-campaigns">
+                            <span class="stat__number" data-count="60">0</span><span class="stat__plus">+</span>
+                            <span class="stat__label">Campaigns<br>Managed</span>
+                        </div>
+                        <div class="stat__divider"></div>
+                        <div class="stat" id="stat-experience">
+                            <span class="stat__number" data-count="4">0</span><span class="stat__plus">+</span>
+                            <span class="stat__label">Years<br>Experience</span>
+                        </div>
+                        <div class="stat__divider"></div>
+                        <div class="stat" id="stat-students">
+                            <span class="stat__number" data-count="2000">0</span><span class="stat__plus">+</span>
+                            <span class="stat__label">Students<br>Trained</span>
+                        </div>
+                        <div class="stat__divider"></div>
+                        <div class="stat" id="stat-industries">
+                            <span class="stat__number" data-count="8">0</span><span class="stat__plus">+</span>
+                            <span class="stat__label">Industries<br>Served</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__visual reveal-up" style="--delay: 0.2s">
+                    <div class="hero__image-wrapper">
+                        <div class="hero__image-glow"></div>
+                        <div class="hero__avatar">
+                            <div class="avatar__placeholder">
+                                <span class="avatar__initials">KS</span>
+                                <div class="avatar__rings">
+                                    <div class="ring ring--1"></div>
+                                    <div class="ring ring--2"></div>
+                                    <div class="ring ring--3"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating Marketing Icons -->
+                        <div class="floating-icons">
+                            <div class="float-icon float-icon--1" title="Analytics">
+                                <i class="ph-bold ph-chart-line-up"></i>
+                            </div>
+                            <div class="float-icon float-icon--2" title="Meta Ads">
+                                <i class="ph-bold ph-meta-logo"></i>
+                            </div>
+                            <div class="float-icon float-icon--3" title="Target">
+                                <i class="ph-bold ph-target"></i>
+                            </div>
+                            <div class="float-icon float-icon--4" title="Megaphone">
+                                <i class="ph-bold ph-megaphone-simple"></i>
+                            </div>
+                            <div class="float-icon float-icon--5" title="Google">
+                                <i class="ph-bold ph-google-logo"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Dashboard Decoration -->
+                    <div class="hero__dashboard-decor">
+                        <div class="dashboard-card dashboard-card--1 glass-card">
+                            <div class="mini-chart">
+                                <div class="mini-bar" style="--h: 40%"></div>
+                                <div class="mini-bar" style="--h: 65%"></div>
+                                <div class="mini-bar" style="--h: 45%"></div>
+                                <div class="mini-bar" style="--h: 80%"></div>
+                                <div class="mini-bar" style="--h: 60%"></div>
+                                <div class="mini-bar" style="--h: 90%"></div>
+                                <div class="mini-bar" style="--h: 75%"></div>
+                            </div>
+                            <span class="dashboard-label">Campaign Performance</span>
+                        </div>
+                        <div class="dashboard-card dashboard-card--2 glass-card">
+                            <i class="ph-fill ph-trend-up"></i>
+                            <span class="dashboard-metric">+147%</span>
+                            <span class="dashboard-label">ROI Growth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="scroll-indicator__mouse">
+                    <div class="scroll-indicator__wheel"></div>
+                </div>
+                <span>Scroll Down</span>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-user-circle"></i> About Me</span>
+                    <h2 class="section__title">Not Just Another <br><span class="accent-text">Digital Marketer</span></h2>
+                </div>
+
+                <div class="about__grid">
+                    <div class="about__content reveal-up" style="--delay: 0.1s">
+                        <p class="about__text">
+                            I am a <strong>results-driven Digital Marketing Manager</strong> with over 4 years of experience in 
+                            Performance Marketing, Lead Generation, Brand Growth, and Digital Strategy.
+                        </p>
+                        <p class="about__text">
+                            I have successfully managed more than <strong>60 marketing campaigns</strong> across Education, Retail, 
+                            Jewellery, Healthcare, Finance, Automotive, and Web3 industries.
+                        </p>
+                        <p class="about__text">
+                            Currently, I lead digital marketing initiatives for educational institutions, managing admissions campaigns, 
+                            SEO, Meta Ads, Google Ads, content creation, analytics tracking, and conversion optimization.
+                        </p>
+                        <p class="about__text highlight-text">
+                            Unlike traditional marketers who focus only on likes and impressions, my focus is on 
+                            <strong>business growth, qualified leads, customer acquisition, and ROI.</strong>
+                        </p>
+
+                        <div class="about__info-grid">
+                            <div class="info-card glass-card" id="info-name">
+                                <i class="ph ph-identification-badge"></i>
+                                <div>
+                                    <span class="info-card__label">Name</span>
+                                    <span class="info-card__value">Kannan S</span>
+                                </div>
+                            </div>
+                            <div class="info-card glass-card" id="info-email">
+                                <i class="ph ph-envelope-simple"></i>
+                                <div>
+                                    <span class="info-card__label">Email</span>
+                                    <span class="info-card__value">kannan.digitalmarketer@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="info-card glass-card" id="info-location">
+                                <i class="ph ph-map-pin"></i>
+                                <div>
+                                    <span class="info-card__label">Location</span>
+                                    <span class="info-card__value">Bangalore, India</span>
+                                </div>
+                            </div>
+                            <div class="info-card glass-card" id="info-languages">
+                                <i class="ph ph-translate"></i>
+                                <div>
+                                    <span class="info-card__label">Languages</span>
+                                    <span class="info-card__value">Tamil, English, Telugu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about__visual reveal-up" style="--delay: 0.2s">
+                        <div class="about__highlight-cards">
+                            <div class="highlight-card glass-card">
+                                <div class="highlight-card__icon">
+                                    <i class="ph-fill ph-chart-pie-slice"></i>
+                                </div>
+                                <h3 class="highlight-card__title">Data-Driven</h3>
+                                <p class="highlight-card__desc">Every campaign decision backed by analytics and performance data.</p>
+                                <div class="highlight-card__glow"></div>
+                            </div>
+
+                            <div class="highlight-card glass-card">
+                                <div class="highlight-card__icon icon--purple">
+                                    <i class="ph-fill ph-rocket-launch"></i>
+                                </div>
+                                <h3 class="highlight-card__title">Growth Focused</h3>
+                                <p class="highlight-card__desc">Focused on revenue, leads, and measurable business outcomes.</p>
+                                <div class="highlight-card__glow"></div>
+                            </div>
+
+                            <div class="highlight-card glass-card">
+                                <div class="highlight-card__icon icon--cyan">
+                                    <i class="ph-fill ph-strategy"></i>
+                                </div>
+                                <h3 class="highlight-card__title">Full-Stack Marketer</h3>
+                                <p class="highlight-card__desc">Strategy, content, ads, analytics — end-to-end execution.</p>
+                                <div class="highlight-card__glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== IMPACT SECTION ===== -->
+        <section class="impact section" id="impact">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-chart-bar"></i> Impact</span>
+                    <h2 class="section__title">Numbers That <span class="accent-text">Speak</span></h2>
+                </div>
+
+                <div class="impact__grid reveal-up" style="--delay: 0.1s">
+                    <div class="impact-card glass-card" id="impact-campaigns">
+                        <span class="impact-card__number" data-count="60">0</span><span class="impact-card__plus">+</span>
+                        <span class="impact-card__label">Marketing Campaigns Managed</span>
+                        <div class="impact-card__icon"><i class="ph ph-megaphone"></i></div>
+                    </div>
+                    <div class="impact-card glass-card" id="impact-students">
+                        <span class="impact-card__number" data-count="2000">0</span><span class="impact-card__plus">+</span>
+                        <span class="impact-card__label">Students Trained</span>
+                        <div class="impact-card__icon"><i class="ph ph-graduation-cap"></i></div>
+                    </div>
+                    <div class="impact-card glass-card" id="impact-years">
+                        <span class="impact-card__number" data-count="4">0</span><span class="impact-card__plus">+</span>
+                        <span class="impact-card__label">Years Experience</span>
+                        <div class="impact-card__icon"><i class="ph ph-calendar"></i></div>
+                    </div>
+                    <div class="impact-card glass-card" id="impact-industries">
+                        <span class="impact-card__number" data-count="8">0</span><span class="impact-card__plus">+</span>
+                        <span class="impact-card__label">Industries Served</span>
+                        <div class="impact-card__icon"><i class="ph ph-buildings"></i></div>
+                    </div>
+                    <div class="impact-card glass-card" id="impact-creatives">
+                        <span class="impact-card__number" data-count="100">0</span><span class="impact-card__plus">+</span>
+                        <span class="impact-card__label">Marketing Creatives Produced</span>
+                        <div class="impact-card__icon"><i class="ph ph-paint-brush"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXPERIENCE SECTION ===== -->
+        <section class="experience section" id="experience">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-briefcase"></i> Experience</span>
+                    <h2 class="section__title">Professional <span class="accent-text">Journey</span></h2>
+                </div>
+
+                <div class="timeline reveal-up" style="--delay: 0.1s">
+                    <div class="timeline__line"></div>
+
+                    <div class="timeline__item" id="exp-ebenezer">
+                        <div class="timeline__dot">
+                            <span class="timeline__dot-inner"></span>
+                        </div>
+                        <div class="timeline__content glass-card">
+                            <div class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__title">Digital Marketing Manager</h3>
+                                    <span class="timeline__company">Ebenezer Group of Institutions</span>
+                                </div>
+                                <span class="timeline__date">2025 – Present</span>
+                            </div>
+                            <div class="timeline__tags">
+                                <span class="tag">Admissions Marketing</span>
+                                <span class="tag">Meta Ads</span>
+                                <span class="tag">Google Ads</span>
+                                <span class="tag">SEO</span>
+                                <span class="tag">Content Strategy</span>
+                                <span class="tag">Performance Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item" id="exp-zenvayal">
+                        <div class="timeline__dot">
+                            <span class="timeline__dot-inner"></span>
+                        </div>
+                        <div class="timeline__content glass-card">
+                            <div class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__title">Digital Marketing Executive</h3>
+                                    <span class="timeline__company">Zenvayal Pvt Ltd</span>
+                                </div>
+                                <span class="timeline__date">2024 – 2025</span>
+                            </div>
+                            <div class="timeline__tags">
+                                <span class="tag">Brand Awareness Campaigns</span>
+                                <span class="tag">Social Media Growth</span>
+                                <span class="tag">Content Marketing</span>
+                                <span class="tag">Meta Advertising</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item" id="exp-trainer">
+                        <div class="timeline__dot">
+                            <span class="timeline__dot-inner"></span>
+                        </div>
+                        <div class="timeline__content glass-card">
+                            <div class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__title">Digital Marketing Trainer</h3>
+                                    <span class="timeline__company">Naan Mudhalvan Government Initiative</span>
+                                </div>
+                                <span class="timeline__date">2025</span>
+                            </div>
+                            <div class="timeline__tags">
+                                <span class="tag">Trained 2000+ Students</span>
+                                <span class="tag">SEO</span>
+                                <span class="tag">Google Ads</span>
+                                <span class="tag">Meta Ads</span>
+                                <span class="tag">Social Media Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item" id="exp-freelance">
+                        <div class="timeline__dot">
+                            <span class="timeline__dot-inner"></span>
+                        </div>
+                        <div class="timeline__content glass-card">
+                            <div class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__title">Freelance Digital Marketer</h3>
+                                    <span class="timeline__company">Self-Employed</span>
+                                </div>
+                                <span class="timeline__date">2022 – Present</span>
+                            </div>
+                            <div class="timeline__tags">
+                                <span class="tag">60+ Campaigns Managed</span>
+                                <span class="tag">Multiple Industry Experience</span>
+                                <span class="tag">Lead Generation Campaigns</span>
+                                <span class="tag">Content Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES SECTION ===== -->
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-squares-four"></i> Services</span>
+                    <h2 class="section__title">What I <span class="accent-text">Deliver</span></h2>
+                    <p class="section__subtitle">End-to-end digital marketing solutions tailored to drive measurable growth for your business.</p>
+                </div>
+
+                <div class="services__grid">
+                    <div class="service-card glass-card reveal-up" id="service-performance" style="--delay: 0.05s">
+                        <div class="service-card__icon-wrap">
+                            <i class="ph-fill ph-chart-line-up"></i>
+                        </div>
+                        <h3 class="service-card__title">Performance Marketing</h3>
+                        <p class="service-card__desc">Generate high-quality leads using Meta Ads, Google Ads, Retargeting, and Conversion Optimization.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+
+                    <div class="service-card glass-card reveal-up" id="service-social" style="--delay: 0.1s">
+                        <div class="service-card__icon-wrap icon--purple">
+                            <i class="ph-fill ph-chat-circle-dots"></i>
+                        </div>
+                        <h3 class="service-card__title">Social Media Marketing</h3>
+                        <p class="service-card__desc">Build strong online brands through strategic content and audience engagement.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+
+                    <div class="service-card glass-card reveal-up" id="service-content" style="--delay: 0.15s">
+                        <div class="service-card__icon-wrap icon--cyan">
+                            <i class="ph-fill ph-article"></i>
+                        </div>
+                        <h3 class="service-card__title">Content Marketing</h3>
+                        <p class="service-card__desc">Create high-converting content strategies, reel scripts, and storytelling campaigns.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+
+                    <div class="service-card glass-card reveal-up" id="service-branding" style="--delay: 0.2s">
+                        <div class="service-card__icon-wrap icon--orange">
+                            <i class="ph-fill ph-user-circle-gear"></i>
+                        </div>
+                        <h3 class="service-card__title">Personal Branding</h3>
+                        <p class="service-card__desc">Build authority and trust on social media platforms.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+
+                    <div class="service-card glass-card reveal-up" id="service-web3" style="--delay: 0.25s">
+                        <div class="service-card__icon-wrap icon--pink">
+                            <i class="ph-fill ph-cube"></i>
+                        </div>
+                        <h3 class="service-card__title">Web3 Marketing</h3>
+                        <p class="service-card__desc">Community growth, content strategy, and blockchain marketing campaigns.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+
+                    <div class="service-card glass-card reveal-up" id="service-video" style="--delay: 0.3s">
+                        <div class="service-card__icon-wrap icon--yellow">
+                            <i class="ph-fill ph-video-camera"></i>
+                        </div>
+                        <h3 class="service-card__title">Video Marketing</h3>
+                        <p class="service-card__desc">Short-form content creation and performance-driven video campaigns.</p>
+                        <div class="service-card__glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FEATURED PROJECTS SECTION ===== -->
+        <section class="projects section" id="projects">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-folder-open"></i> Portfolio</span>
+                    <h2 class="section__title">Featured <span class="accent-text">Projects</span></h2>
+                    <p class="section__subtitle">Real campaigns with real results across multiple industries.</p>
+                </div>
+
+                <div class="projects__grid">
+                    <article class="project-card glass-card reveal-up" id="project-jmj" style="--delay: 0.1s">
+                        <div class="project-card__image">
+                            <div class="project-card__placeholder" style="--hue: 45">
+                                <i class="ph ph-diamond"></i>
+                                <span>JMJ Jewellers</span>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__industry"><i class="ph ph-tag"></i> Jewellery</span>
+                            </div>
+                            <h3 class="project-card__title">JMJ Jewellers</h3>
+                            <div class="project-card__tags">
+                                <span class="tag">Meta Ads</span>
+                                <span class="tag">Content Marketing</span>
+                                <span class="tag">Brand Awareness</span>
+                            </div>
+                            <p class="project-card__result">
+                                <i class="ph-fill ph-check-circle"></i>
+                                Improved customer engagement and local visibility.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card reveal-up" id="project-education" style="--delay: 0.15s">
+                        <div class="project-card__image">
+                            <div class="project-card__placeholder" style="--hue: 200">
+                                <i class="ph ph-graduation-cap"></i>
+                                <span>Education Campaign</span>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__industry"><i class="ph ph-tag"></i> Education</span>
+                            </div>
+                            <h3 class="project-card__title">Education Lead Generation Campaign</h3>
+                            <div class="project-card__tags">
+                                <span class="tag">Meta Ads</span>
+                                <span class="tag">Google Ads</span>
+                                <span class="tag">Admissions Funnel</span>
+                            </div>
+                            <p class="project-card__result">
+                                <i class="ph-fill ph-check-circle"></i>
+                                Consistent student enquiries and admissions growth.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card reveal-up" id="project-healthcare" style="--delay: 0.2s">
+                        <div class="project-card__image">
+                            <div class="project-card__placeholder" style="--hue: 340">
+                                <i class="ph ph-heartbeat"></i>
+                                <span>Healthcare Campaign</span>
+                            </div>
+                        </div>
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__industry"><i class="ph ph-tag"></i> Healthcare</span>
+                            </div>
+                            <h3 class="project-card__title">Healthcare Marketing Campaign</h3>
+                            <div class="project-card__tags">
+                                <span class="tag">Social Media Marketing</span>
+                                <span class="tag">Awareness Campaigns</span>
+                                <span class="tag">Content Strategy</span>
+                            </div>
+                            <p class="project-card__result">
+                                <i class="ph-fill ph-check-circle"></i>
+                                Improved visibility and patient engagement.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== INDUSTRIES SECTION ===== -->
+        <section class="industries section" id="industries">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-globe-hemisphere-west"></i> Industries</span>
+                    <h2 class="section__title">Industries <span class="accent-text">Served</span></h2>
+                </div>
+
+                <div class="industries__grid reveal-up" style="--delay: 0.1s">
+                    <div class="industry-card glass-card" id="industry-education">
+                        <i class="ph ph-graduation-cap"></i>
+                        <span>Education</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-jewellery">
+                        <i class="ph ph-diamond"></i>
+                        <span>Jewellery</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-healthcare">
+                        <i class="ph ph-heartbeat"></i>
+                        <span>Healthcare</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-finance">
+                        <i class="ph ph-currency-circle-dollar"></i>
+                        <span>Finance</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-retail">
+                        <i class="ph ph-storefront"></i>
+                        <span>Retail</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-automotive">
+                        <i class="ph ph-car"></i>
+                        <span>Automotive</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-gps">
+                        <i class="ph ph-map-trifold"></i>
+                        <span>GPS Solutions</span>
+                    </div>
+                    <div class="industry-card glass-card" id="industry-web3">
+                        <i class="ph ph-cube"></i>
+                        <span>Web3</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section class="skills section" id="skills">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-lightning"></i> Skills</span>
+                    <h2 class="section__title">Core <span class="accent-text">Competencies</span></h2>
+                </div>
+
+                <div class="skills__grid reveal-up" style="--delay: 0.1s">
+                    <div class="skill-pill glass-card">Performance Marketing</div>
+                    <div class="skill-pill glass-card">Meta Ads</div>
+                    <div class="skill-pill glass-card">Google Ads</div>
+                    <div class="skill-pill glass-card">Lead Generation</div>
+                    <div class="skill-pill glass-card">Conversion Optimization</div>
+                    <div class="skill-pill glass-card">SEO</div>
+                    <div class="skill-pill glass-card">Google Analytics</div>
+                    <div class="skill-pill glass-card">Content Marketing</div>
+                    <div class="skill-pill glass-card">Instagram Marketing</div>
+                    <div class="skill-pill glass-card">Copywriting</div>
+                    <div class="skill-pill glass-card">Video Marketing</div>
+                    <div class="skill-pill glass-card">Social Media Strategy</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TOOLS SECTION ===== -->
+        <section class="tools section" id="tools">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-wrench"></i> Tools</span>
+                    <h2 class="section__title">Tools I <span class="accent-text">Master</span></h2>
+                </div>
+
+                <div class="tools__grid reveal-up" style="--delay: 0.1s">
+                    <div class="tool-card glass-card" id="tool-meta">
+                        <i class="ph ph-meta-logo"></i>
+                        <span>Meta Ads Manager</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-google-ads">
+                        <i class="ph ph-google-logo"></i>
+                        <span>Google Ads</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-analytics">
+                        <i class="ph ph-chart-line"></i>
+                        <span>Google Analytics</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-search-console">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <span>Search Console</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-canva">
+                        <i class="ph ph-paint-brush"></i>
+                        <span>Canva</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-photoshop">
+                        <i class="ph ph-image"></i>
+                        <span>Photoshop</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-premiere">
+                        <i class="ph ph-film-strip"></i>
+                        <span>Premiere Pro</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-capcut">
+                        <i class="ph ph-scissors"></i>
+                        <span>CapCut</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-chatgpt">
+                        <i class="ph ph-robot"></i>
+                        <span>ChatGPT</span>
+                    </div>
+                    <div class="tool-card glass-card" id="tool-notion">
+                        <i class="ph ph-note-blank"></i>
+                        <span>Notion</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CERTIFICATIONS SECTION ===== -->
+        <section class="certifications section" id="certifications">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-certificate"></i> Certifications</span>
+                    <h2 class="section__title">Credentials & <span class="accent-text">Education</span></h2>
+                </div>
+
+                <div class="certifications__grid reveal-up" style="--delay: 0.1s">
+                    <div class="cert-card glass-card" id="cert-ipcs">
+                        <div class="cert-card__badge"><i class="ph-fill ph-seal-check"></i></div>
+                        <h3 class="cert-card__title">Advanced Digital Marketing Certification</h3>
+                        <span class="cert-card__issuer">IPCS Global</span>
+                    </div>
+                    <div class="cert-card glass-card" id="cert-guvi">
+                        <div class="cert-card__badge"><i class="ph-fill ph-seal-check"></i></div>
+                        <h3 class="cert-card__title">GUVI Zen Class</h3>
+                        <span class="cert-card__issuer">Digital Marketing Program</span>
+                    </div>
+                    <div class="cert-card glass-card" id="cert-mba">
+                        <div class="cert-card__badge"><i class="ph-fill ph-graduation-cap"></i></div>
+                        <h3 class="cert-card__title">MBA Marketing</h3>
+                        <span class="cert-card__issuer">Currently Pursuing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS SECTION ===== -->
+        <section class="testimonials section" id="testimonials">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-quotes"></i> Testimonials</span>
+                    <h2 class="section__title">What Clients <span class="accent-text">Say</span></h2>
+                </div>
+
+                <div class="testimonials__carousel reveal-up" style="--delay: 0.1s">
+                    <div class="testimonials__track" id="testimonials-track">
+                        <div class="testimonial-card glass-card" id="testimonial-1">
+                            <div class="testimonial-card__stars">
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="testimonial-card__text">"Kannan's expertise in digital marketing transformed our brand's online presence. His strategic approach to Meta Ads delivered exceptional results for our admissions campaign."</p>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" style="--hue: 150">KR</div>
+                                <div>
+                                    <strong>Client Name</strong>
+                                    <span>Education Industry</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card glass-card" id="testimonial-2">
+                            <div class="testimonial-card__stars">
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="testimonial-card__text">"Working with Kannan was a game-changer for our jewelry brand. He created content strategies that genuinely connected with our audience and drove foot traffic."</p>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" style="--hue: 45">SP</div>
+                                <div>
+                                    <strong>Client Name</strong>
+                                    <span>Jewellery Industry</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card glass-card" id="testimonial-3">
+                            <div class="testimonial-card__stars">
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                                <i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="testimonial-card__text">"Kannan's data-driven approach and deep understanding of performance marketing helped us achieve consistent lead generation and grow our patient base significantly."</p>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" style="--hue: 340">AM</div>
+                                <div>
+                                    <strong>Client Name</strong>
+                                    <span>Healthcare Industry</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonials__controls">
+                        <button class="carousel-btn" id="testimonial-prev" aria-label="Previous testimonial">
+                            <i class="ph ph-caret-left"></i>
+                        </button>
+                        <div class="carousel-dots" id="carousel-dots"></div>
+                        <button class="carousel-btn" id="testimonial-next" aria-label="Next testimonial">
+                            <i class="ph ph-caret-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHY HIRE ME SECTION ===== -->
+        <section class="why-hire section" id="why-hire">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-trophy"></i> Why Me</span>
+                    <h2 class="section__title">Why <span class="accent-text">Hire Me</span></h2>
+                </div>
+
+                <div class="why-hire__grid reveal-up" style="--delay: 0.1s">
+                    <div class="why-card glass-card" id="why-data">
+                        <div class="why-card__icon"><i class="ph-fill ph-chart-pie-slice"></i></div>
+                        <h3 class="why-card__title">Data-Driven Marketing</h3>
+                        <p class="why-card__desc">Every decision backed by analytics.</p>
+                    </div>
+                    <div class="why-card glass-card" id="why-multi">
+                        <div class="why-card__icon"><i class="ph-fill ph-globe"></i></div>
+                        <h3 class="why-card__title">Multi-Industry Expertise</h3>
+                        <p class="why-card__desc">Experience across diverse sectors.</p>
+                    </div>
+                    <div class="why-card glass-card" id="why-performance">
+                        <div class="why-card__icon"><i class="ph-fill ph-target"></i></div>
+                        <h3 class="why-card__title">Performance Focused</h3>
+                        <p class="why-card__desc">Focused on leads, conversions, and ROI.</p>
+                    </div>
+                    <div class="why-card glass-card" id="why-e2e">
+                        <div class="why-card__icon"><i class="ph-fill ph-circles-four"></i></div>
+                        <h3 class="why-card__title">End-to-End Execution</h3>
+                        <p class="why-card__desc">Strategy, Content, Advertising, Analytics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RESUME DOWNLOAD SECTION ===== -->
+        <section class="resume section" id="resume">
+            <div class="container">
+                <div class="resume__content reveal-up">
+                    <div class="resume__bg-text" aria-hidden="true">RESUME</div>
+                    <i class="ph ph-file-pdf resume__icon"></i>
+                    <h2 class="resume__title">Want Full Details About My Experience?</h2>
+                    <p class="resume__subtitle">Download my comprehensive resume for a complete overview of my skills, experience, and achievements.</p>
+                    <a href="#" class="btn btn--primary btn--xl" id="download-resume-btn">
+                        <i class="ph ph-download-simple"></i>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section__header reveal-up">
+                    <span class="section__tag"><i class="ph ph-paper-plane-tilt"></i> Get In Touch</span>
+                    <h2 class="section__title">Let's Grow Your <span class="accent-text">Business</span></h2>
+                    <p class="section__subtitle">Available for Freelance Projects, Full-Time Opportunities, Consulting, and Marketing Partnerships.</p>
+                </div>
+
+                <div class="contact__grid">
+                    <div class="contact__info reveal-up" style="--delay: 0.1s">
+                        <div class="contact-info-card glass-card" id="contact-email-card">
+                            <div class="contact-info-card__icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <h3>Email Me</h3>
+                                <a href="mailto:kannan.digitalmarketer@gmail.com">kannan.digitalmarketer@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card glass-card" id="contact-phone-card">
+                            <div class="contact-info-card__icon icon--purple">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div>
+                                <h3>Call Me</h3>
+                                <a href="tel:+919360435632">+91 9360435632</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card glass-card" id="contact-location-card">
+                            <div class="contact-info-card__icon icon--cyan">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <h3>Location</h3>
+                                <span>Bangalore, India</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="social-links">
+                            <a href="https://wa.me/919360435632" class="social-link glass-card social-link--whatsapp" id="social-whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener">
+                                <i class="ph ph-whatsapp-logo"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="#" class="social-link glass-card social-link--linkedin" id="social-linkedin" aria-label="LinkedIn" target="_blank" rel="noopener">
+                                <i class="ph ph-linkedin-logo"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="#" class="social-link glass-card social-link--instagram" id="social-instagram" aria-label="Instagram" target="_blank" rel="noopener">
+                                <i class="ph ph-instagram-logo"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="mailto:kannan.digitalmarketer@gmail.com" class="social-link glass-card social-link--email" id="social-email" aria-label="Email">
+                                <i class="ph ph-envelope-simple"></i>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="contact__form glass-card reveal-up" id="contact-form" style="--delay: 0.2s">
+                        <div class="form__group">
+                            <div class="form__field">
+                                <label for="form-name">Full Name</label>
+                                <input type="text" id="form-name" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form__field">
+                                <label for="form-email">Email Address</label>
+                                <input type="email" id="form-email" name="email" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form__field">
+                            <label for="form-subject">Subject</label>
+                            <input type="text" id="form-subject" name="subject" placeholder="Project Inquiry">
+                        </div>
+
+                        <div class="form__field">
+                            <label for="form-message">Message</label>
+                            <textarea id="form-message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--lg btn--full" id="form-submit">
+                            <span>Send Message</span>
+                            <i class="ph ph-paper-plane-tilt"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <a href="#" class="nav__logo">
+                        <span class="logo-accent">K</span>annan<span class="logo-dot">.</span>
+                    </a>
+                    <p>Digital Marketing Manager</p>
+                    <p>Performance Marketing Specialist</p>
+                    <p>Lead Generation Expert</p>
+                </div>
+
+                <div class="footer__links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#services">Services</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2026 Kannan S. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="ph ph-caret-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
